@@ -1,0 +1,8 @@
+HypRAG ALBert residual experiments
+
+This directory is derived from HypRAG (https://github.com/Graph-and-Geometric-Learning/HypRAG),
+which builds on nomic-ai contrastors (https://github.com/nomic-ai/contrastors), licensed under the
+Apache License 2.0 (see LICENSE).
+
+hyprag/hyplib/ includes code adapted from geoopt (https://github.com/geoopt/geoopt),
+licensed under the Apache License 2.0.

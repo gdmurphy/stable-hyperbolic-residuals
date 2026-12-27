@@ -1,0 +1,19 @@
+# Versions of the environment the published models were trained and evaluated in.
+# Install PyTorch first, from the wheel index matching your CUDA (see README).
+transformers==4.51.3
+tokenizers==0.21.1
+huggingface-hub==0.30.2
+safetensors==0.4.5
+datasets==2.21.0
+deepspeed==0.15.1
+geoopt==0.5.0
+pydantic==2.9.2
+PyYAML==6.0.2
+fire
+numpy==1.26.4
+scipy==1.13.0
+scikit-learn==1.5.2
+torchmetrics==1.4.2
+tqdm==4.66.5
+wandb==0.18.3
+pytest

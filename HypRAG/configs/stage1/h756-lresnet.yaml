@@ -1,0 +1,59 @@
+# Stage 1 MLM pretraining: LResNet, hidden 756.
+#
+# All four Stage 1 recipes share every setting below except hidden_size (with its
+# intermediate_size), initializer_range and residual_type. 40 epochs of a 160-epoch cosine
+# schedule are executed.
+
+train_args:
+  num_epochs: 40
+  schedule_num_epochs: 160
+  learning_rate: 4.0e-4
+  adam_beta1: 0.9
+  adam_beta2: 0.98
+  weight_decay: 0.01
+  eps: 1.0e-6
+  max_grad_norm: 0.0          # no gradient clipping
+  warmup_steps: 500           # optimizer updates
+  # 96 sequences per forward (global) x 5 = 480 sequences per optimizer update.
+  # train.py --micro_batch_size_per_gpu keeps the 480 and re-derives both numbers.
+  gradient_accumulation_steps: 5
+  dtype: "bf16"
+  save_epoch_model_every: 10
+  save_total_limit: 3
+  output_dir: "runs/h756-lresnet"
+  wandb: false
+  wandb_project_name: "hrag"
+  wandb_run_name: "stage1-h756-lresnet"
+
+model_args:
+  # bert-base-uncased supplies the BERT config fields and the tokenizer; weights start from scratch.
+  model_name: "bert-base-uncased"
+  tokenizer_name: "bert-base-uncased"
+  seq_len: 2048
+  hidden_size: 756
+  num_hidden_layers: 12
+  num_attention_heads: 12
+  intermediate_size: 3072
+  # initializer_range: bert-base-uncased's 0.02
+  rope_theta: 10000.0
+  norm_layer: "layer_norm"
+  pooling: "cls"
+  residual_type: "lresnet"
+  curvature_init: 1.0
+  trainable_curvature: false
+  tie_word_embeddings: true
+  gradient_checkpointing: false
+  attn_implementation: "flash_attention_2"   # "sdpa" runs the same attention on any hardware
+
+data_args:
+  # Pre-tokenized (bert-base-uncased) 2048-token Wikipedia/BookCorpus sequences. The original
+  # recipes name it nomic-ai/bert-pretokenized-2048-wiki-2023, which now redirects here; the
+  # revision is the one current when the published models were trained (unchanged since 2023-12).
+  tokenized_dataset: "nomic-ai/nomic-bert-2048-pretraining-data"
+  dataset_revision: "7f1c06dfea53ada1242918118b9ad209166383bd"
+  workers: 4
+  batch_size: 96
+  seed: 42
+  mlm_prob: 0.30
+  val_mlm_prob: 0.15
+  val_pct: 0.01

@@ -1,0 +1,8 @@
+HELM-D residual experiments
+
+This directory is derived from HELM (https://github.com/Graph-and-Geometric-Learning/helm),
+licensed under the MIT License (see LICENSE).
+
+helm/utils/packing.py includes software from MosaicML LLM Foundry v0.20.0
+(https://github.com/mosaicml/llm-foundry, llmfoundry/data/packing.py),
+Copyright 2022 MosaicML LLM Foundry authors, licensed under the Apache License 2.0.
